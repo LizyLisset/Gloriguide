@@ -1,0 +1,66 @@
+.gloriguide-nav-mount { width: min(1500px, calc(100% - 40px)); margin: -10px auto 20px; }
+.gloriguide-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 15px;
+  background: #4E0707;
+  box-shadow: 0 5px 16px #4e070716;
+}
+.gloriguide-marcas { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; }
+.gloriguide-logo-link { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 9px; text-decoration: none; }
+.gloriguide-logo-cetis { display: block; width: 48px; height: 48px; padding: 2px; border-radius: 9px; background: #e6e6e6; object-fit: contain; }
+.gloriguide-logo-sitio { display: block; width: 155px; height: 48px; }
+.gloriguide-links { display: grid; flex: 1 1 auto; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+.gloriguide-link {
+  display: flex;
+  min-width: 0;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  color: #e6e6e6;
+  font-size: .86rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.gloriguide-link:hover { background: #350505; }
+.gloriguide-link[aria-current="page"] { background: #e6e6e6; color: #4E0707; }
+.gloriguide-link:focus-visible, .gloriguide-logo-link:focus-visible { outline: 3px solid #e6e6e6; outline-offset: 2px; }
+.material-symbols-outlined {
+  display: inline-block;
+  flex: 0 0 auto;
+  font-family: 'Material Symbols Outlined';
+  font-size: 25px;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 40;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 900px) {
+  .gloriguide-nav-mount { width: min(100% - 30px, 1500px); }
+  .gloriguide-nav { flex-wrap: wrap; }
+  .gloriguide-marcas { justify-content: center; width: 100%; }
+  .gloriguide-links { flex-basis: 100%; }
+}
+
+@media (max-width: 520px) {
+  .gloriguide-nav-mount { width: min(100% - 24px, 1500px); margin-top: -6px; }
+  .gloriguide-nav { gap: 8px; padding: 9px; }
+  .gloriguide-links { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .gloriguide-link { min-height: 58px; flex-direction: column; gap: 4px; padding: 6px 4px; font-size: .72rem; }
+  .gloriguide-link .material-symbols-outlined { font-size: 23px; }
+}

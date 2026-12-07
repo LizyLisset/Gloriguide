@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4E0707">
+  <title>Mapa del plantel | Gloriguide</title>
+  <link rel="stylesheet" href="mapa.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home,map,takeout_dining_2,equalizer,report,groups,school,menu_book">
+  <link rel="stylesheet" href="navegacion.css">
+  <script src="navegacion.js" defer></script>
+</head>
+<body>
+  <main class="pagina">
+    <header class="encabezado">
+      <img class="logo-plantel" src="Logo_Cetis.jpg" alt="Logotipo del CETis No. 54">
+      <div class="texto-encabezado">
+        <p class="sobrelinea">CETis No. 54</p>
+        <h1>Mapa del plantel</h1>
+        <p class="introduccion">Busca un salón o selecciona un edificio para consultar su distribución por planta.</p>
+      </div>
+    </header>
+
+    <div class="gloriguide-nav-mount" data-gloriguide-nav data-seccion="mapa"></div>
+
+    <section class="controles-mapa" aria-label="Controles del mapa">
+      <label class="busqueda" for="busqueda-ubicacion">
+        <span>Buscar un lugar</span>
+        <input id="busqueda-ubicacion" type="search" placeholder="Ej. G-8, Biblioteca, Edificio A" autocomplete="off">
+      </label>
+      <a class="boton-talleres" href="talleres.html">Ver talleres</a>
+      <div class="controles-zoom" aria-label="Acercar o alejar el mapa">
+        <button id="acercar-mapa" class="boton-icono" type="button" aria-label="Acercar">+</button>
+        <button id="alejar-mapa" class="boton-icono" type="button" aria-label="Alejar">−</button>
+        <button id="restablecer-mapa" class="boton-secundario" type="button">Ver todo</button>
+      </div>
+    </section>
+
+    <p id="mensaje-busqueda" class="mensaje-busqueda" aria-live="polite"></p>
+
+    <section class="area-mapa" aria-label="Croquis interactivo del plantel">
+      <div class="marco-mapa" id="marco-mapa">
+        <svg id="mapa-plantel" class="mapa-plantel" viewBox="0 0 1200 840"
+             role="group" aria-label="Croquis interactivo del CETis No. 54" aria-describedby="descripcion-mapa">
+          <desc id="descripcion-mapa">Selecciona un edificio para consultar salones y plantas. Puedes acercar, alejar y arrastrar el mapa.</desc>
+          <!-- El plano del campus y los edificios se dibujan desde los datos en mapa.js. -->
+        </svg>
+        <div class="ayuda-arrastre" aria-hidden="true">Arrastra para mover · usa la rueda para acercar</div>
+      </div>
+
+      <aside id="panel-edificio" class="panel-edificio" aria-live="polite">
+        <div class="estado-vacio">
+          <span class="icono-ubicacion" aria-hidden="true">⌖</span>
+          <h2>Explora el croquis</h2>
+          <p>Selecciona un edificio en el mapa o busca el nombre o clave de un salón.</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="nota-mapa">
+      <span class="punto-leyenda" aria-hidden="true"></span>
+      <span>Selecciona un edificio, cambia de planta y elige un salón para ubicarlo en el plano.</span>
+    </footer>
+  </main>
+  <script src="mapa.js"></script>
+</body>
+</html>

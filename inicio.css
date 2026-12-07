@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light;
+  --vino: #4E0707;
+  --vino-oscuro: #350505;
+  --vino-suave: #f2e6e6;
+  --fondo: #e6e6e6;
+  --borde: #cfc4c4;
+  --texto: #2d2020;
+  --texto-suave: #716565;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { min-width: 320px; margin: 0; background: var(--fondo); color: var(--texto); }
+.pagina-inicio { width: min(1500px, calc(100% - 40px)); margin: 0 auto; padding: 30px 0; }
+.portada-inicio { margin-bottom: 18px; padding: 24px 28px; border-radius: 18px; background: var(--vino); color: #e6e6e6; }
+.sobrelinea-inicio { margin: 0 0 8px; color: #e6e6e6; font-size: .78rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+.portada-inicio h1 { margin: 0 0 8px; color: #e6e6e6; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.1; }
+.portada-inicio > p:last-child { margin: 0; color: #e6e6e6; line-height: 1.5; }
+.gloriguide-nav-mount { width: 100%; }
+.introduccion-secciones { margin: 0 0 14px; }
+.introduccion-secciones h2 { margin: 0 0 5px; color: var(--vino); font-size: 1.4rem; }
+.introduccion-secciones p { margin: 0; color: var(--texto-suave); }
+.contenedor-tarjetas-inicio { padding: 20px; border-radius: 15px; background: var(--vino); }
+.rejilla-tarjetas-inicio { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 15px; }
+.tarjeta-inicio { display: flex; min-height: 225px; flex-direction: column; align-items: flex-start; padding: 18px; border: 2px solid var(--borde); border-radius: 14px; background: #e6e6e6; }
+.icono-tarjeta { margin-bottom: 11px; color: var(--vino); font-size: 30px; font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 40; }
+.tarjeta-inicio h3 { margin: 0 0 8px; color: var(--vino); font-size: 1.12rem; }
+.tarjeta-inicio p { flex: 1; margin: 0 0 14px; color: var(--texto-suave); font-size: .9rem; line-height: 1.5; }
+.tarjeta-inicio a { display: inline-flex; min-height: 38px; align-items: center; padding: 0 12px; border-radius: 8px; background: var(--vino); color: #e6e6e6; font-size: .84rem; font-weight: 700; text-decoration: none; }
+.tarjeta-inicio a:hover { background: var(--vino-oscuro); }
+.tarjeta-inicio a:focus-visible { outline: 3px solid var(--vino); outline-offset: 3px; }
+.tarjeta-proxima { border-style: dashed; }
+.estado-proxima { padding: 6px 10px; border-radius: 999px; background: var(--vino-suave); color: var(--vino); font-size: .78rem; font-weight: 750; }
+.pie-inicio { margin-top: 18px; color: var(--texto-suave); font-size: .8rem; text-align: center; }
+@media (max-width: 600px) {
+  .pagina-inicio { width: min(100% - 24px, 1500px); padding: 18px 0; }
+  .portada-inicio { padding: 20px; }
+  .contenedor-tarjetas-inicio { padding: 12px; }
+  .rejilla-tarjetas-inicio { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,125 @@
+:root {
+  color-scheme: light;
+  --vino: #4E0707;
+  --vino-oscuro: #350505;
+  --vino-suave: #f2e6e6;
+  --fondo: #e6e6e6;
+  --blanco: #e6e6e6;
+  --texto: #2d2020;
+  --texto-suave: #716565;
+  --borde: #cfc4c4;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+button, input, select { font: inherit; }
+
+.pagina {
+  width: min(1400px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 30px 0;
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--vino);
+  box-shadow: 0 4px 15px #00000026;
+}
+
+.logo-plantel {
+  flex: 0 0 140px;
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  background: var(--blanco);
+  object-fit: contain;
+}
+
+.texto-encabezado { min-width: 0; }
+.sobrelinea { margin: 0 0 8px; color: var(--blanco); font-size: .76rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+.encabezado h1 { margin: 0 0 8px; color: var(--blanco); font-size: clamp(1.8rem, 3vw, 2.55rem); line-height: 1.1; }
+.introduccion { margin: 0; color: var(--blanco); }
+
+.herramientas {
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) 220px auto;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.busqueda, .filtro-dia { display: grid; gap: 7px; }
+.busqueda span, .filtro-dia span { font-size: .83rem; font-weight: 700; }
+.busqueda input, .filtro-dia select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--texto);
+}
+.busqueda input:focus, .filtro-dia select:focus { border-color: var(--vino); outline: 2px solid #4e070733; }
+.cantidad-talleres { margin: 0 0 12px; color: var(--vino); font-weight: 750; text-align: right; }
+
+.aviso-horario {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--vino);
+  border-radius: 10px;
+  background: var(--vino-suave);
+  color: var(--texto);
+  line-height: 1.5;
+}
+.aviso-horario p { margin: 0; }
+.aviso-horario strong { color: var(--vino); }
+.icono-aviso { display: grid; flex: 0 0 24px; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--vino); color: var(--blanco); font-weight: 800; }
+
+.contenedor-talleres { padding: 20px; border-radius: 15px; background: var(--vino); }
+.rejilla-talleres { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 16px; }
+.tarjeta-taller { display: flex; flex-direction: column; min-height: 250px; padding: 18px; border: 2px solid var(--borde); border-radius: 15px; background: var(--blanco); }
+.tarjeta-categoria { align-self: flex-start; margin-bottom: 10px; padding: 5px 9px; border-radius: 999px; background: var(--vino-suave); color: var(--vino); font-size: .72rem; font-weight: 750; }
+.tarjeta-taller h2 { margin: 0 0 14px; color: var(--vino); font-size: 1.15rem; line-height: 1.3; }
+.detalle-taller { display: grid; gap: 11px; margin: 0; }
+.detalle-taller div { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 8px; }
+.detalle-taller dt { color: var(--texto-suave); font-size: .8rem; font-weight: 700; }
+.detalle-taller dd { margin: 0; font-size: .88rem; line-height: 1.4; }
+.lista-horarios { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.pendiente { color: var(--vino); font-weight: 700; }
+.sin-resultados { grid-column: 1 / -1; padding: 28px; border: 1px dashed var(--borde); border-radius: 12px; color: var(--texto-suave); text-align: center; }
+
+@media (max-width: 760px) {
+  .herramientas { grid-template-columns: 1fr 1fr; }
+  .busqueda { grid-column: 1 / -1; }
+  .cantidad-talleres { align-self: end; }
+}
+
+@media (max-width: 560px) {
+  .pagina { width: min(100% - 24px, 1400px); padding: 18px 0; }
+  .encabezado { align-items: flex-start; gap: 14px; padding: 16px; }
+  .logo-plantel { flex-basis: 84px; width: 84px; height: 84px; }
+  .sobrelinea { font-size: .68rem; }
+  .encabezado h1 { font-size: 1.55rem; }
+  .introduccion { font-size: .9rem; line-height: 1.4; }
+  .herramientas { grid-template-columns: 1fr; }
+  .busqueda { grid-column: auto; }
+  .cantidad-talleres { margin: 0; text-align: left; }
+  .contenedor-talleres { padding: 12px; }
+  .rejilla-talleres { grid-template-columns: 1fr; }
+}

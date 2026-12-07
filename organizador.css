@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light;
+  --vino: #4E0707;
+  --vino-oscuro: #350505;
+  --vino-suave: #f2e6e6;
+  --fondo: #e6e6e6;
+  --blanco: #e6e6e6;
+  --texto: #2d2020;
+  --texto-suave: #716565;
+  --borde: #cfc4c4;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; margin: 0; background: var(--fondo); color: var(--texto); }
+button, input, select, textarea { font: inherit; }
+.pagina { width: min(1500px, calc(100% - 40px)); margin: 0 auto; padding: 30px 0; }
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--vino);
+  box-shadow: 0 4px 15px #00000026;
+}
+.logo-plantel { flex: 0 0 140px; width: 140px; height: 140px; border-radius: 12px; background: var(--blanco); object-fit: contain; }
+.texto-encabezado { min-width: 0; }
+.sobrelinea { margin: 0 0 8px; color: var(--blanco); font-size: .76rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+.encabezado h1 { margin: 0 0 8px; color: var(--blanco); font-size: clamp(1.8rem, 3vw, 2.55rem); line-height: 1.1; }
+.introduccion { margin: 0; color: var(--blanco); }
+
+.panel-formulario { margin-bottom: 20px; padding: 20px; border-radius: 15px; background: var(--blanco); box-shadow: 0 5px 18px #4e070710; }
+.titulo-panel { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+.titulo-panel h2 { margin: 0; color: var(--vino); font-size: 1.2rem; }
+.sobrelinea-oscura { margin: 0 0 4px; color: var(--texto-suave); font-size: .72rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.nota-guardado { margin: 0; color: var(--texto-suave); font-size: .78rem; }
+.formulario-actividad { display: grid; grid-template-columns: minmax(220px, 1.5fr) repeat(4, minmax(130px, 1fr)); gap: 12px; }
+.campo { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.campo span, .busqueda span, .filtro-tipo span { color: var(--texto); font-size: .8rem; font-weight: 700; }
+.campo input, .campo select, .campo textarea, .busqueda input, .filtro-tipo select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  background: #f4f2f2;
+  color: var(--texto);
+}
+.campo textarea { min-height: 54px; resize: vertical; }
+.campo input:focus, .campo select:focus, .campo textarea:focus, .busqueda input:focus, .filtro-tipo select:focus { border-color: var(--vino); outline: 2px solid #4e070733; }
+.campo-descripcion { grid-column: span 2; }
+.acciones-formulario { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; grid-column: 3 / -1; align-self: end; }
+.boton-principal, .boton-secundario { min-height: 42px; padding: 0 15px; border: 1px solid var(--vino); border-radius: 9px; cursor: pointer; font-weight: 700; }
+.boton-principal { background: var(--vino); color: var(--blanco); }
+.boton-principal:hover { background: var(--vino-oscuro); }
+.boton-secundario { background: var(--blanco); color: var(--vino); }
+.boton-secundario:hover { background: var(--vino-suave); }
+.oculto { display: none !important; }
+.mensaje-formulario { min-height: 20px; margin: 0; color: var(--vino); font-size: .8rem; }
+
+.herramientas-tablero { display: grid; grid-template-columns: minmax(240px, 1fr) 220px auto; align-items: end; gap: 14px; margin-bottom: 14px; }
+.busqueda, .filtro-tipo { display: grid; gap: 6px; }
+.resumen-tablero { margin: 0 0 10px; color: var(--vino); font-size: .82rem; font-weight: 700; text-align: right; }
+
+.tablero-kanban { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 16px; }
+.columna-kanban { min-width: 0; min-height: 340px; padding: 14px; border-radius: 14px; background: var(--vino); transition: box-shadow .15s, transform .15s; }
+.columna-kanban.arrastre-activo { box-shadow: inset 0 0 0 3px #c99b9b; transform: translateY(-2px); }
+.encabezado-columna { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 10px 12px; border-radius: 9px; background: var(--blanco); }
+.encabezado-columna h2 { margin: 0; color: var(--vino); font-size: 1rem; }
+.contador-columna { display: grid; min-width: 27px; height: 27px; place-items: center; padding: 0 7px; border-radius: 999px; background: var(--vino); color: var(--blanco); font-size: .78rem; font-weight: 800; }
+.lista-columna { display: grid; align-content: start; gap: 10px; min-height: 260px; }
+.estado-vacio { margin: 0; padding: 18px 12px; border: 1px dashed #b88282; border-radius: 10px; color: #f5eaea; font-size: .84rem; text-align: center; }
+
+.tarjeta-actividad { min-width: 0; padding: 14px; border: 1px solid var(--borde); border-radius: 11px; background: var(--blanco); box-shadow: 0 3px 10px #00000012; cursor: grab; }
+.tarjeta-actividad:active { cursor: grabbing; }
+.tarjeta-actividad.arrastrando { opacity: .5; }
+.etiquetas-tarjeta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+.etiqueta { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 999px; background: var(--vino-suave); color: var(--vino); font-size: .68rem; font-weight: 750; }
+.etiqueta.prioridad-alta { background: var(--vino); color: var(--blanco); }
+.tarjeta-actividad h3 { margin: 0 0 7px; color: var(--vino); font-size: 1rem; line-height: 1.3; overflow-wrap: anywhere; }
+.materia-tarjeta { margin: 0 0 8px; color: var(--texto-suave); font-size: .78rem; font-weight: 700; }
+.descripcion-tarjeta { margin: 0 0 10px; color: var(--texto); font-size: .82rem; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dato-fecha { margin: 0 0 5px; color: var(--texto-suave); font-size: .75rem; line-height: 1.35; }
+.dato-fecha.urgente { color: var(--vino); font-weight: 800; }
+.acciones-tarjeta { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--borde); }
+.accion-tarjeta { min-height: 32px; padding: 0 8px; border: 1px solid var(--borde); border-radius: 7px; background: var(--blanco); color: var(--vino); cursor: pointer; font-size: .72rem; font-weight: 700; }
+.accion-tarjeta:hover { border-color: var(--vino); background: var(--vino-suave); }
+.selector-estado { width: 100%; min-width: 0; min-height: 32px; padding: 0 5px; border: 1px solid var(--borde); border-radius: 7px; background: var(--blanco); color: var(--vino); font-size: .7rem; }
+.nota-pagina { margin: 18px 0 0; color: var(--texto-suave); font-size: .8rem; text-align: center; }
+
+@media (max-width: 1050px) {
+  .formulario-actividad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .campo-descripcion { grid-column: span 2; }
+  .acciones-formulario { grid-column: 1 / -1; }
+  .tablero-kanban { grid-template-columns: 1fr; }
+  .columna-kanban { min-height: 220px; }
+  .lista-columna { min-height: 120px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .pagina { width: min(100% - 24px, 1500px); padding: 18px 0; }
+  .encabezado { align-items: flex-start; gap: 14px; padding: 16px; }
+  .logo-plantel { flex-basis: 84px; width: 84px; height: 84px; }
+  .sobrelinea { font-size: .68rem; }
+  .encabezado h1 { font-size: 1.55rem; }
+  .introduccion { font-size: .9rem; line-height: 1.4; }
+  .panel-formulario { padding: 15px; }
+  .titulo-panel { align-items: flex-start; flex-direction: column; }
+  .formulario-actividad { grid-template-columns: 1fr 1fr; }
+  .campo-titulo, .campo-descripcion, .acciones-formulario { grid-column: 1 / -1; }
+  .herramientas-tablero { grid-template-columns: 1fr; }
+  .resumen-tablero { margin: 0; text-align: left; }
+  .columna-kanban { padding: 11px; }
+  .lista-columna { grid-template-columns: 1fr; }
+}

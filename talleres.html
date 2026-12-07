@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4E0707">
+  <title>Talleres y equipos | Gloriguide</title>
+  <link rel="stylesheet" href="talleres.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home,map,takeout_dining_2,equalizer,report,groups,school,menu_book">
+  <link rel="stylesheet" href="navegacion.css">
+  <script src="navegacion.js" defer></script>
+</head>
+<body>
+  <main class="pagina">
+    <header class="encabezado">
+      <img class="logo-plantel" src="Logo_Cetis.jpg" alt="Logotipo del CETis No. 54">
+      <div class="texto-encabezado">
+        <p class="sobrelinea">CETis No. 54</p>
+        <h1>Talleres y equipos</h1>
+        <p class="introduccion">Conoce las actividades, sus horarios, responsables y espacios de reunión.</p>
+      </div>
+    </header>
+
+    <div class="gloriguide-nav-mount" data-gloriguide-nav data-seccion="talleres"></div>
+
+    <section class="herramientas" aria-label="Buscar y filtrar talleres">
+      <label class="busqueda" for="buscar-taller">
+        <span>Buscar una actividad</span>
+        <input id="buscar-taller" type="search" placeholder="Taller, responsable, día o espacio" autocomplete="off">
+      </label>
+      <label class="filtro-dia" for="filtrar-dia">
+        <span>Filtrar por día</span>
+        <select id="filtrar-dia">
+          <option value="todos">Todos los días</option>
+          <option value="Lunes">Lunes</option>
+          <option value="Martes">Martes</option>
+          <option value="Miércoles">Miércoles</option>
+          <option value="Jueves">Jueves</option>
+          <option value="Viernes">Viernes</option>
+        </select>
+      </label>
+      <p id="cantidad-talleres" class="cantidad-talleres" aria-live="polite"></p>
+    </section>
+
+    <aside class="aviso-horario" aria-label="Aviso de horario compartido">
+      <span class="icono-aviso" aria-hidden="true">!</span>
+      <p><strong>Revisar disponibilidad de espacio:</strong> Banda de guerra y Coro están programados en la explanada del mural los miércoles de 1:00 a 3:00 p. m.</p>
+    </aside>
+
+    <div class="contenedor-talleres">
+      <section id="lista-talleres" class="rejilla-talleres" aria-label="Talleres y equipos escolares" aria-live="polite"></section>
+    </div>
+  </main>
+  <script src="talleres.js"></script>
+</body>
+</html>

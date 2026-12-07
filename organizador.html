@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4E0707">
+  <title>Organizador escolar | Gloriguide</title>
+  <link rel="stylesheet" href="organizador.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home,map,takeout_dining_2,equalizer,report,groups,school,menu_book">
+  <link rel="stylesheet" href="navegacion.css">
+  <script src="navegacion.js" defer></script>
+</head>
+<body>
+  <main class="pagina">
+    <header class="encabezado">
+      <img class="logo-plantel" src="Logo_Cetis.jpg" alt="Logotipo del CETis No. 54">
+      <div class="texto-encabezado">
+        <p class="sobrelinea">CETis No. 54</p>
+        <h1>Organizador escolar</h1>
+        <p class="introduccion">Agrega tus tareas, proyectos y actividades; muévelos de acuerdo con tu avance.</p>
+      </div>
+    </header>
+
+    <div class="gloriguide-nav-mount" data-gloriguide-nav data-seccion="organizador"></div>
+
+    <section class="panel-formulario" aria-labelledby="titulo-formulario">
+      <div class="titulo-panel">
+        <div>
+          <p class="sobrelinea-oscura">Tu espacio de trabajo</p>
+          <h2 id="titulo-formulario">Agregar al tablero</h2>
+        </div>
+        <p class="nota-guardado">Los cambios se guardan en este navegador.</p>
+      </div>
+
+      <form id="formulario-actividad" class="formulario-actividad">
+        <input id="id-actividad" type="hidden">
+
+        <label class="campo campo-titulo" for="titulo-actividad">
+          <span>Nombre *</span>
+          <input id="titulo-actividad" name="titulo" type="text" maxlength="100" placeholder="Ej. Entregar reporte de física" required>
+        </label>
+
+        <label class="campo" for="tipo-actividad">
+          <span>Tipo</span>
+          <select id="tipo-actividad" name="tipo">
+            <option>Tarea</option>
+            <option>Proyecto</option>
+            <option>Actividad</option>
+          </select>
+        </label>
+
+        <label class="campo" for="materia-actividad">
+          <span>Materia o área</span>
+          <input id="materia-actividad" name="materia" type="text" maxlength="60" placeholder="Ej. Matemáticas">
+        </label>
+
+        <label class="campo" for="fecha-entrega">
+          <span>Fecha de entrega</span>
+          <input id="fecha-entrega" name="fecha" type="date">
+        </label>
+
+        <label class="campo" for="prioridad-actividad">
+          <span>Importancia</span>
+          <select id="prioridad-actividad" name="prioridad">
+            <option value="alta">Alta</option>
+            <option value="media" selected>Media</option>
+            <option value="baja">Baja</option>
+          </select>
+        </label>
+
+        <label class="campo campo-descripcion" for="descripcion-actividad">
+          <span>Detalles (opcional)</span>
+          <textarea id="descripcion-actividad" name="descripcion" rows="2" maxlength="300" placeholder="Agrega instrucciones o notas para ti"></textarea>
+        </label>
+
+        <div class="acciones-formulario">
+          <button id="guardar-actividad" class="boton-principal" type="submit">Agregar al tablero</button>
+          <button id="cancelar-edicion" class="boton-secundario oculto" type="button">Cancelar edición</button>
+          <p id="mensaje-formulario" class="mensaje-formulario" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="herramientas-tablero" aria-label="Buscar actividades del tablero">
+      <label class="busqueda" for="buscar-actividad">
+        <span>Buscar en el tablero</span>
+        <input id="buscar-actividad" type="search" placeholder="Nombre, materia o detalles" autocomplete="off">
+      </label>
+      <label class="filtro-tipo" for="filtrar-tipo">
+        <span>Mostrar</span>
+        <select id="filtrar-tipo">
+          <option value="todos">Todos los tipos</option>
+          <option value="Tarea">Tareas</option>
+          <option value="Proyecto">Proyectos</option>
+          <option value="Actividad">Actividades</option>
+        </select>
+      </label>
+      <p id="resumen-tablero" class="resumen-tablero" aria-live="polite"></p>
+    </section>
+
+    <section id="tablero-kanban" class="tablero-kanban" aria-label="Tablero Kanban">
+      <section class="columna-kanban" data-estado="pendiente" aria-labelledby="titulo-pendientes">
+        <header class="encabezado-columna">
+          <h2 id="titulo-pendientes">Pendientes</h2>
+          <span id="contador-pendientes" class="contador-columna">0</span>
+        </header>
+        <div class="lista-columna" id="lista-pendientes"></div>
+      </section>
+
+      <section class="columna-kanban" data-estado="proceso" aria-labelledby="titulo-proceso">
+        <header class="encabezado-columna">
+          <h2 id="titulo-proceso">En proceso</h2>
+          <span id="contador-proceso" class="contador-columna">0</span>
+        </header>
+        <div class="lista-columna" id="lista-proceso"></div>
+      </section>
+
+      <section class="columna-kanban" data-estado="finalizado" aria-labelledby="titulo-finalizados">
+        <header class="encabezado-columna">
+          <h2 id="titulo-finalizados">Finalizado</h2>
+          <span id="contador-finalizados" class="contador-columna">0</span>
+        </header>
+        <div class="lista-columna" id="lista-finalizados"></div>
+      </section>
+    </section>
+
+    <footer class="nota-pagina">Arrastra una tarjeta para cambiarla de columna o usa el selector de estado. Tú decides cuándo una actividad está terminada.</footer>
+  </main>
+  <script src="organizador.js"></script>
+</body>
+</html>

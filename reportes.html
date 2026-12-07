@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes | Gloriguide</title>
+    <meta name="theme-color" content="#4E0707">
+    <link rel="stylesheet" href="reportes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home,map,takeout_dining_2,equalizer,report,groups,school,menu_book">
+    <link rel="stylesheet" href="navegacion.css">
+    <script src="navegacion.js" defer></script>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="Logo_Cetis_reportes.jpg" alt="Logo del CETIS 054">
+    </div>
+    <div>
+        <h1>Sistema de Reportes</h1>
+        <p>Reporta un problema y ayúdanos a solucionarlo</p>
+    </div>
+</header>
+
+<div class="gloriguide-nav-mount" data-gloriguide-nav data-seccion="reportes"></div>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#categorias">Categorías</a>
+    <a href="#reporte">Realizar reporte</a>
+    <a href="#reportes">Reportes registrados</a>
+</nav>
+
+<main>
+
+<section class="bienvenida" id="inicio">
+    <h2>¡Bienvenido al centro de reportes del CETIS 054!</h2>
+    <p>
+        Este espacio permite informar sobre problemas o situaciones
+        que necesitan atención. Selecciona una categoría y registra
+        tu reporte.
+    </p>
+    <a href="#categorias" class="btn">Comenzar</a>
+</section>
+
+<section id="categorias">
+    <h2 class="titulo">Tipos de problemas</h2>
+
+    <div class="categorias">
+
+        <div class="categoria">
+            <span>🏫</span>
+            <h3>Infraestructura</h3>
+            <p>Salones, puertas, ventanas, paredes y mobiliario.</p>
+            <button onclick="seleccionar('Infraestructura')">
+                Reportar
+            </button>
+        </div>
+
+        <div class="categoria">
+            <span>🧹</span>
+            <h3>Limpieza</h3>
+            <p>Basura, baños sucios y áreas descuidadas.</p>
+            <button onclick="seleccionar('Limpieza')">
+                Reportar
+            </button>
+        </div>
+
+        <div class="categoria">
+            <span>💡</span>
+            <h3>Problemas eléctricos</h3>
+            <p>Apagones, contactos, focos y ventiladores.</p>
+            <button onclick="seleccionar('Problemas eléctricos')">
+                Reportar
+            </button>
+        </div>
+
+        <div class="categoria">
+            <span>💻</span>
+            <h3>Tecnología e internet</h3>
+            <p>Computadoras, proyectores y conexión Wi-Fi.</p>
+            <button onclick="seleccionar('Tecnología e internet')">
+                Reportar
+            </button>
+        </div>
+
+        <div class="categoria">
+            <span>⚠️</span>
+            <h3>Seguridad</h3>
+            <p>Accidentes, riesgos y situaciones peligrosas.</p>
+            <button onclick="seleccionar('Seguridad')">
+                Reportar
+            </button>
+        </div>
+
+            <div class="categoria">
+            <span>🖥️</span>
+            <h3>Laboratorios de cómputo</h3>
+            <p>Reporta fallas en las computadoras de los laboratorios escolares.</p>
+        <button onclick="irLaboratorios()">
+        Reportar
+        </button>
+</div>
+
+        <div class="categoria">
+            <span>⚠️</span>
+            <h3>Incidentes o peleas</h3>
+            <p>Reporta conflictos, peleas o incidentes entre estudiantes.</p>
+        <button onclick="irIncidentes()">
+            Reportar
+        </button>
+</div>
+            <button onclick="seleccionar('Otros problemas')">
+                Reportar otros problemas
+            </button>
+        </div>
+
+    </div>
+</section>
+<!-- REPORTE DE LABORATORIOS -->
+
+<section class="formulario especial" id="laboratorios">
+
+    <h2>🖥️ Reporte de laboratorios de cómputo</h2>
+
+    <p>
+        Este reporte será dirigido al área de soporte técnico
+        para solucionar los problemas de los equipos.
+    </p>
+
+    <form id="formLaboratorio">
+
+        <label>Selecciona el laboratorio:</label>
+
+        <select id="laboratorio" required>
+            <option value="">Selecciona un laboratorio</option>
+            <option>H1</option>
+            <option>H2</option>
+            <option>H3</option>
+            <option>B4</option>
+            <option>B5</option>
+            <option>K6</option>
+            <option>K7</option>
+            <option>K8</option>
+            <option>A9</option>
+        </select>
+
+        <h3 class="subtitulo">Problemas encontrados</h3>
+
+        <p>
+            Selecciona el problema y escribe cuántas computadoras
+            presentan esa misma falla. Si tienen problemas diferentes,
+            agrega otro registro.
+        </p>
+
+        <div id="listaProblemas">
+
+            <div class="problema-equipo">
+
+                <label>Tipo de problema:</label>
+
+                <select class="tipoProblema" required>
+                    <option value="">Selecciona el problema</option>
+                    <option>CPU no prende</option>
+                    <option>No tiene internet</option>
+                    <option>Monitor no prende</option>
+                    <option>Tiene pantalla azul (error)</option>
+                    <option>El mouse no sirve</option>
+                    <option>El teclado no sirve</option>
+                    <option>No prende y solo suena un pitido</option>
+                </select>
+
+                <label>¿Cuántas computadoras tienen este problema?</label>
+
+                <input
+                    type="number"
+                    class="cantidadProblema"
+                    min="1"
+                    placeholder="Ej. 3"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <button type="button" onclick="agregarProblema()">
+            + Agregar otro problema
+        </button>
+
+        <label>Observaciones adicionales:</label>
+
+        <textarea
+            id="observacionesLab"
+            placeholder="Agrega información adicional sobre los equipos..."
+        ></textarea>
+
+        <button type="submit" class="enviar">
+            Enviar a soporte técnico
+        </button>
+
+    </form>
+
+    <p id="mensajeLaboratorio"></p>
+
+</section>
+
+<!-- REPORTE DE INCIDENTES -->
+
+<section class="formulario especial" id="incidentes">
+
+    <h2>⚠️ Reporte de incidentes o peleas</h2>
+
+    <p>
+        Este apartado está destinado a reportar peleas,
+        conflictos o incidentes entre estudiantes.
+        La información será dirigida exclusivamente
+        al área de Orientación Educativa.
+    </p>
+
+    <form id="formIncidente">
+
+        <h3 class="subtitulo">Datos de quien reporta</h3>
+
+        <label>Nombre completo de quien reporta:</label>
+
+        <input
+            type="text"
+            id="nombreReportante"
+            placeholder="Nombre y apellidos"
+            required
+        >
+
+        <label>¿Fuiste testigo del incidente?</label>
+
+        <select id="testigo" required onchange="mostrarTestimonio()">
+            <option value="">Selecciona una opción</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+        </select>
+
+        <div id="datosTestigo" style="display:none;">
+
+            <label>Describe qué fue lo que pasó o viste:</label>
+
+            <textarea
+                id="testimonio"
+                placeholder="Explica detalladamente lo sucedido..."
+            ></textarea>
+
+        </div>
+
+        <h3 class="subtitulo">Personas involucradas</h3>
+
+        <p>
+            Escribe los datos de cada alumno involucrado.
+            Si participaron varias personas, agrega más registros.
+        </p>
+
+        <div id="listaInvolucrados">
+
+            <div class="persona-involucrada">
+
+                <label>Nombre completo:</label>
+
+                <input
+                    type="text"
+                    class="nombreInvolucrado"
+                    placeholder="Nombre y apellidos"
+                    required
+                >
+
+                <label>Grado:</label>
+
+                <select class="gradoInvolucrado" required>
+                    <option value="">Selecciona el grado</option>
+                    <option>1°</option>
+                    <option>2°</option>
+                    <option>3°</option>
+                    <option>4°</option>
+                    <option>5°</option>
+                    <option>6°</option>
+                </select>
+
+                <label>Grupo:</label>
+
+                <input
+                    type="text"
+                    class="grupoInvolucrado"
+                    placeholder="Ej. A, B, C..."
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <button type="button" onclick="agregarInvolucrado()">
+            + Agregar otra persona
+        </button>
+
+        <label>Descripción general del incidente:</label>
+
+        <textarea
+            id="descripcionIncidente"
+            placeholder="Describe el tipo de incidente o conflicto..."
+            required
+        ></textarea>
+
+        <button type="submit" class="enviar">
+            Enviar a Orientación Educativa
+        </button>
+
+    </form>
+
+    <p id="mensajeIncidente"></p>
+
+</section>
+
+<section id="reporte" class="formulario">
+    <h2>Registrar un problema</h2>
+    <p>Completa los siguientes datos para enviar tu reporte.</p>
+
+    <form id="formReporte">
+
+        <label>Nombre del reportante:</label>
+        <input type="text" id="nombre"
+               placeholder="Escribe tu nombre" required>
+
+        <label>Tipo de problema:</label>
+        <select id="tipo" required>
+            <option value="">Selecciona una categoría</option>
+            <option>Infraestructura</option>
+            <option>Limpieza</option>
+            <option>Problemas eléctricos</option>
+            <option>Tecnología e internet</option>
+            <option>Seguridad</option>
+            <option>Otros problemas</option>
+        </select>
+
+        <label>Ubicación del problema:</label>
+        <input type="text" id="ubicacion"
+               placeholder="Ej. Salón 5, baños, laboratorio..." required>
+
+        <label>Descripción del problema:</label>
+        <textarea id="descripcion"
+                  placeholder="Describe detalladamente el problema..."
+                  required></textarea>
+
+        <label>Prioridad:</label>
+        <select id="prioridad" required>
+            <option value="">Selecciona la prioridad</option>
+            <option>Baja</option>
+            <option>Media</option>
+            <option>Alta</option>
+            <option>Urgente</option>
+        </select>
+
+        <button type="submit" class="enviar">
+            Enviar reporte
+        </button>
+
+    </form>
+
+    <p id="mensaje"></p>
+</section>
+
+<section id="reportes">
+    <h2 class="titulo">Reportes registrados</h2>
+    <div id="listaReportes">
+        <p class="vacio">Todavía no hay reportes registrados.</p>
+    </div>
+</section>
+
+<nav class="volver-arriba">
+    <button id="volverArriba" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+        ↑ Volver arriba
+    </button>
+</nav>
+
+</main>
+
+<footer>
+    <p>© 2026 Sistema de Reportes | Todos los derechos reservados</p>
+    <p>Tu reporte ayuda a mejorar nuestro entorno.</p>
+</footer>
+
+<script src="reportes.js"></script>
+
+</body>
+</html>

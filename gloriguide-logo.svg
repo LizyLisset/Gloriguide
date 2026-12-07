@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" role="img" aria-labelledby="titulo-logo">
+  <title id="titulo-logo">Gloriguide</title>
+  <rect x="2" y="2" width="52" height="52" rx="15" fill="#e6e6e6"/>
+  <circle cx="28" cy="28" r="17" fill="none" stroke="#4E0707" stroke-width="2.5"/>
+  <path d="M28 12 34 29 28 25 22 29Z" fill="#4E0707"/>
+  <path d="M28 44v-8h9" fill="none" stroke="#4E0707" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="66" y="37" fill="#e6e6e6" font-family="Segoe UI,Arial,sans-serif" font-size="25" font-weight="700">Gloriguide</text>
+</svg>

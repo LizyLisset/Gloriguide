@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafetería | Gloriguide</title>
+<link rel="stylesheet" href="cooperativa.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home,map,takeout_dining_2,equalizer,report,groups,school,menu_book">
+<link rel="stylesheet" href="navegacion.css">
+<script src="navegacion.js" defer></script>
+
+</head>
+<body>
+<header>
+  <img src="Logo_Cetis.jpg" alt="Logo CETis" class="logo-slot">
+  <div class="brand">
+    <h1>Cafeteria cetis 054</h1>
+    <p>Menú: Ordena, paga y recoge tu pedido</p>
+  </div>
+</header>
+<div class="gloriguide-nav-mount" data-gloriguide-nav data-seccion="cafeteria"></div>
+<main class="wrap">
+  <div class="intro"><div><h2>Menú y precios de los productos de la cafeteria 2026 :3</h2><p>Selecciona cantidades con + y -. Tu carrito se actualiza al instante.</p></div><div class="count" id="topCount">0 productos</div></div>
+  <div class="layout">
+    <section id="menu"></section>
+    <aside class="cart">
+      <div class="cart-head"><h2>🛒 Tu carrito</h2><span class="count" id="cartCount">0</span></div>
+      <div class="cart-items" id="cartItems"><div class="empty">Aún no agregas productos.</div></div>
+      <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+      <form id="orderForm">
+        <h3 style="font-size:17px;margin:2px 0">Datos para recoger</h3>
+        <label for="customer">Nombre de quien recoge *</label>
+        <input id="customer" required maxlength="60" placeholder="Escribe tu nombre">
+        <label for="payment">Método de pago *</label>
+        <select id="payment" required>
+          <option value="">Selecciona una tarjeta</option>
+          <option>Tarjeta de crédito</option>
+          <option>Tarjeta de débito</option>
+          <option>Otra tarjeta bancaria</option>
+        </select>
+        <p class="hint">Se acepta cualquier tarjeta bancaria. Este sitio es una demostración: no cobra ni solicita número de tarjeta, fecha de vencimiento o CVV.</p>
+        <div class="notice" id="estimate">Agrega productos para calcular el tiempo estimado de preparación.</div>
+        <button class="submit" id="submitBtn" type="submit" disabled>Enviar pedido</button>
+        <div class="result" id="result" aria-live="polite"></div>
+      </form>
+    </aside>
+  </div>
+</main>
+<footer>Los alimentos se preparan al momento. Espera tu código y preséntalo en cocina al recoger.</footer>
+<script src="cooperativa.js"></script>
+</body>
+</html>
